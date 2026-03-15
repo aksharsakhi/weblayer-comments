@@ -46,55 +46,6 @@
   transform: translateX(0);
 }
 
-#weblayer-close-btn {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background-color: #f3f4f6;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  font-size: 20px;
-  color: #6b7280;
-  z-index: 10;
-  transition: background-color 0.2s ease;
-  user-select: none;
-}
-
-#weblayer-close-btn:hover {
-  background-color: #e5e7eb;
-}
-
-#weblayer-highlight-btn {
-  position: fixed;
-  padding: 8px 16px;
-  background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
-  color: white;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  z-index: 2147483647;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.4);
-  user-select: none;
-  border: none;
-  outline: none;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-#weblayer-highlight-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.5);
-}
-
-/* Overlay for blocking interaction when sidebar is open */
 #weblayer-overlay {
   position: fixed;
   top: 0;
@@ -104,80 +55,23 @@
   background-color: rgba(0, 0, 0, 0.1);
   z-index: 2147483645;
   cursor: pointer;
+  display: none;
 }
 
-/* Text highlight styling */
-.weblayer-highlighted-text {
-  background-color: rgba(250, 204, 21, 0.4);
-  border-radius: 2px;
-  padding: 1px 2px;
-}
-
-.weblayer-highlighted-text:hover {
-  background-color: rgba(250, 204, 21, 0.6);
-}
-
-/* Comment indicator on highlighted text */
-.weblayer-highlight-indicator {
-  position: absolute;
-  background: #4F46E5;
-  color: white;
-  font-size: 10px;
-  padding: 2px 6px;
-  border-radius: 10px;
-  cursor: pointer;
-  z-index: 2147483644;
-  white-space: nowrap;
-}
-
-/* Notification badge on floating button */
-#weblayer-notification-badge {
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  width: 20px;
-  height: 20px;
-  background-color: #ef4444;
-  border-radius: 50%;
-  color: white;
-  font-size: 11px;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid white;
-}
-
-/* Loading spinner */
-.weblayer-spinner {
-  width: 24px;
-  height: 24px;
-  border: 3px solid #e5e7eb;
-  border-top-color: #4F46E5;
-  border-radius: 50%;
-  animation: weblayer-spin 0.8s linear infinite;
-}
-
+/* Loading spinner animation */
 @keyframes weblayer-spin {
   to {
     transform: rotate(360deg);
   }
 }
 
-/* Tooltip */
-.weblayer-tooltip {
-  position: fixed;
-  background: #1f2937;
-  color: white;
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 12px;
-  z-index: 2147483648;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.2s ease;
+.animate-spin {
+  animation: weblayer-spin 1s linear infinite;
 }
 
-.weblayer-tooltip.visible {
-  opacity: 1;
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  #weblayer-sidebar {
+    background-color: #1f2937;
+  }
 }
