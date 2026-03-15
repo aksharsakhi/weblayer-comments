@@ -1,77 +1,95 @@
 /* Content Script Styles - WebLayer Comments */
 
+/* Floating Button */
 #weblayer-floating-btn {
   position: fixed;
-  bottom: 20px;
-  right: 20px;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+  bottom: 24px;
+  right: 24px;
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 
+    0 4px 20px rgba(102, 126, 234, 0.5),
+    0 0 0 0 rgba(102, 126, 234, 0.7);
   cursor: pointer;
   z-index: 2147483647;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   user-select: none;
   border: none;
   outline: none;
+  animation: pulse 2s infinite;
 }
 
 #weblayer-floating-btn:hover {
-  transform: scale(1.1);
-  box-shadow: 0 6px 20px rgba(79, 70, 229, 0.5);
+  transform: scale(1.08);
+  box-shadow: 
+    0 6px 30px rgba(102, 126, 234, 0.6),
+    0 0 0 8px rgba(102, 126, 234, 0.15);
 }
 
 #weblayer-floating-btn:active {
   transform: scale(0.95);
+  animation: none;
 }
 
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 4px 20px rgba(102, 126, 234, 0.5), 0 0 0 0 rgba(102, 126, 234, 0.7); }
+  50% { box-shadow: 0 4px 20px rgba(102, 126, 234, 0.5), 0 0 0 10px rgba(102, 126, 234, 0); }
+}
+
+/* Sidebar Container */
 #weblayer-sidebar {
   position: fixed;
   top: 0;
   right: 0;
-  width: 400px;
+  width: 380px;
   height: 100vh;
-  background-color: #ffffff;
-  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(180deg, #0f0f23 0%, #1a1a2e 100%);
+  box-shadow: -8px 0 40px rgba(0, 0, 0, 0.3);
   z-index: 2147483646;
   transform: translateX(100%);
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
 }
 
 #weblayer-sidebar.open {
   transform: translateX(0);
 }
 
+/* Overlay */
 #weblayer-overlay {
   position: fixed;
   top: 0;
   left: 0;
-  width: calc(100vw - 400px);
+  width: calc(100vw - 380px);
   height: 100vh;
-  background-color: rgba(0, 0, 0, 0.1);
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(2px);
   z-index: 2147483645;
   cursor: pointer;
   display: none;
 }
 
-/* Loading spinner animation */
-@keyframes weblayer-spin {
-  to {
-    transform: rotate(360deg);
+/* Responsive */
+@media (max-width: 500px) {
+  #weblayer-sidebar {
+    width: 100%;
+  }
+  
+  #weblayer-overlay {
+    display: none !important;
   }
 }
 
-.animate-spin {
-  animation: weblayer-spin 1s linear infinite;
-}
-
-/* Dark mode support */
-@media (prefers-color-scheme: dark) {
-  #weblayer-sidebar {
-    background-color: #1f2937;
+/* Print - Hide extension */
+@media print {
+  #weblayer-floating-btn,
+  #weblayer-sidebar,
+  #weblayer-overlay {
+    display: none !important;
   }
 }

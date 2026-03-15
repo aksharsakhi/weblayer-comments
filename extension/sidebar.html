@@ -4,80 +4,464 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WebLayer Comments</title>
-  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-    .scrollbar-hide::-webkit-scrollbar { display: none; }
-    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(180deg, #0f0f23 0%, #1a1a2e 100%);
+      color: #fff;
+      min-height: 100vh;
+    }
+    
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    }
+    
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .header h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    
+    .header .page-url {
+      font-size: 11px;
+      opacity: 0.7;
+      margin-top: 4px;
+      max-width: 280px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .close-btn {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      border-radius: 8px;
+      padding: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .close-btn:hover {
+      background: rgba(255,255,255,0.3);
+      transform: scale(1.05);
+    }
+    
+    /* User Section */
+    .user-section {
+      padding: 16px 20px;
+      background: rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    
+    .user-info {
+      flex: 1;
+    }
+    
+    .username-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px dashed rgba(255,255,255,0.3);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 2px 0;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    
+    .username-input:focus {
+      border-bottom-style: solid;
+      border-color: #667eea;
+    }
+    
+    .user-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 2px;
+    }
+    
+    .comment-count {
+      background: rgba(102, 126, 234, 0.2);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #a5b4fc;
+    }
+    
+    /* Comment Form */
+    .comment-form {
+      padding: 16px 20px;
+      background: rgba(0,0,0,0.2);
+    }
+    
+    .comment-input {
+      width: 100%;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 14px;
+      color: #fff;
+      font-size: 14px;
+      resize: none;
+      outline: none;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    
+    .comment-input::placeholder {
+      color: rgba(255,255,255,0.4);
+    }
+    
+    .comment-input:focus {
+      border-color: #667eea;
+      background: rgba(255,255,255,0.1);
+    }
+    
+    .post-btn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .post-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .post-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    /* Sort Tabs */
+    .sort-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 12px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .sort-tab {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.6);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .sort-tab:hover {
+      background: rgba(255,255,255,0.1);
+    }
+    
+    .sort-tab.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-color: transparent;
+      color: #fff;
+    }
+    
+    /* Comments List */
+    .comments-list {
+      padding: 16px;
+      overflow-y: auto;
+      height: calc(100vh - 320px);
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: rgba(255,255,255,0.4);
+    }
+    
+    .empty-state svg {
+      opacity: 0.3;
+      margin-bottom: 16px;
+    }
+    
+    .empty-state p {
+      font-size: 14px;
+    }
+    
+    .empty-state .hint {
+      font-size: 12px;
+      margin-top: 8px;
+      opacity: 0.7;
+    }
+    
+    /* Comment Card */
+    .comment-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: all 0.2s;
+    }
+    
+    .comment-card:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.12);
+    }
+    
+    .comment-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    
+    .comment-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .comment-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .comment-username {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    
+    .comment-time {
+      font-size: 11px;
+      color: rgba(255,255,255,0.4);
+    }
+    
+    .comment-text {
+      font-size: 14px;
+      line-height: 1.5;
+      color: rgba(255,255,255,0.85);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    
+    .comment-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    
+    .vote-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.5);
+      font-size: 12px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    
+    .vote-btn:hover {
+      background: rgba(255,255,255,0.1);
+    }
+    
+    .vote-btn.upvoted {
+      color: #22c55e;
+    }
+    
+    .vote-btn.downvoted {
+      color: #ef4444;
+    }
+    
+    .vote-score {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.05);
+    }
+    
+    .vote-score.positive { color: #22c55e; }
+    .vote-score.negative { color: #ef4444; }
+    
+    /* Scrollbar */
+    .comments-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    .comments-list::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    
+    .comments-list::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.2);
+      border-radius: 3px;
+    }
+    
+    /* Loading */
+    .loading-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 15, 35, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .loading-overlay.visible {
+      display: flex;
+    }
+    
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid rgba(255,255,255,0.1);
+      border-top-color: #667eea;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Mode Badge */
+    .mode-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      font-size: 10px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.5);
+    }
   </style>
 </head>
-<body class="bg-white h-screen overflow-hidden">
-  <div id="app" class="h-full flex flex-col">
-    
+<body>
+  <div id="app">
     <!-- Header -->
-    <div class="flex items-center justify-between p-4 border-b border-gray-200 bg-gradient-to-r from-indigo-600 to-purple-600 text-white">
-      <div>
-        <h1 class="text-lg font-semibold">WebLayer Comments</h1>
-        <p id="page-title" class="text-xs opacity-80 truncate max-w-[280px]">Loading...</p>
+    <div class="header">
+      <div class="header-top">
+        <div>
+          <h1>💬 WebLayer</h1>
+          <p class="page-url" id="page-url">Loading...</p>
+        </div>
+        <button class="close-btn" id="close-btn" title="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
       </div>
-      <button id="close-btn" class="p-1 hover:bg-white/20 rounded-full transition">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M18 6L6 18M6 6l12 12"/>
-        </svg>
-      </button>
     </div>
     
-    <!-- User Info -->
-    <div class="p-3 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center text-white text-sm font-medium" id="user-avatar">?</div>
-        <input type="text" id="username-input" class="text-sm font-medium bg-transparent border-b border-transparent hover:border-gray-300 focus:border-indigo-500 focus:outline-none px-1 py-0.5 w-32" maxlength="20">
+    <!-- User Section -->
+    <div class="user-section">
+      <div class="avatar" id="user-avatar">?</div>
+      <div class="user-info">
+        <input type="text" class="username-input" id="username-input" placeholder="Your name" maxlength="20">
+        <p class="user-label">Your display name</p>
       </div>
-      <span id="comment-count" class="text-xs text-gray-500">0 comments</span>
+      <div class="comment-count" id="comment-count">0</div>
     </div>
     
     <!-- Comment Form -->
-    <div class="p-3 border-b border-gray-200">
-      <textarea id="comment-input" class="w-full p-2 border border-gray-300 rounded-lg text-sm resize-none focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" rows="3" placeholder="Write a comment..."></textarea>
-      <button id="post-btn" class="mt-2 w-full py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 transition disabled:opacity-50 disabled:cursor-not-allowed">
-        Post Comment
-      </button>
+    <div class="comment-form">
+      <textarea class="comment-input" id="comment-input" rows="3" placeholder="Share your thoughts about this page..."></textarea>
+      <button class="post-btn" id="post-btn">Post Comment</button>
     </div>
     
-    <!-- Sort Options -->
-    <div class="px-3 py-2 border-b border-gray-200 flex gap-2">
-      <button class="sort-btn px-3 py-1 text-xs rounded-full bg-indigo-100 text-indigo-700 font-medium" data-sort="newest">Newest</button>
-      <button class="sort-btn px-3 py-1 text-xs rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200" data-sort="top">Top</button>
-      <button class="sort-btn px-3 py-1 text-xs rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200" data-sort="oldest">Oldest</button>
+    <!-- Sort Tabs -->
+    <div class="sort-tabs">
+      <button class="sort-tab active" data-sort="newest">Newest</button>
+      <button class="sort-tab" data-sort="top">Top</button>
+      <button class="sort-tab" data-sort="oldest">Oldest</button>
     </div>
     
     <!-- Comments List -->
-    <div id="comments-list" class="flex-1 overflow-y-auto scrollbar-hide p-3 space-y-3">
-      <div class="text-center text-gray-400 text-sm py-8">
+    <div class="comments-list" id="comments-list">
+      <div class="empty-state">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
         <p>No comments yet</p>
-        <p class="text-xs mt-1">Be the first to comment!</p>
+        <p class="hint">Be the first to share your thoughts!</p>
       </div>
     </div>
     
-    <!-- Loading -->
-    <div id="loading" class="hidden absolute inset-0 bg-white/80 flex items-center justify-center">
-      <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading">
+      <div class="spinner"></div>
     </div>
     
-    <!-- Setup Notice -->
-    <div id="setup-notice" class="hidden p-4 m-3 bg-yellow-50 border border-yellow-200 rounded-lg text-sm text-yellow-800">
-      <p class="font-medium mb-1">⚠️ Firebase Not Configured</p>
-      <p class="text-xs">Add your Firebase config in <code>firebase-config.js</code> to enable comments.</p>
-    </div>
-    
+    <!-- Mode Badge -->
+    <div class="mode-badge" id="mode-badge">📍 Local Mode</div>
   </div>
   
-  <!-- Firebase SDK -->
-  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
-  
-  <script src="firebase-config.js"></script>
   <script src="sidebar.js"></script>
 </body>
 </html>
