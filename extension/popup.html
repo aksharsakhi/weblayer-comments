@@ -3,39 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WebLayer Comments</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Popup</title>
+  <script src="popup.js" defer></script>
+  <link href="styles/content.css" rel="stylesheet">
   <style>
-    body { width: 280px; }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 200px;
+      width: 300px;
+      text-align: center;
+      background-color: #f4f4f4;
+      color: #333;
+      border: 2px solid #eee;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    button {
+      background-color: #0078d7;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #005a9e;
+    }
   </style>
 </head>
-<body class="p-4">
-  <div class="flex items-center gap-3 mb-4">
-    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-      </svg>
-    </div>
-    <div>
-      <h1 class="font-semibold text-gray-900">WebLayer</h1>
-      <p class="text-xs text-gray-500">Comment anywhere</p>
-    </div>
-  </div>
-  
-  <div class="bg-gray-50 rounded-lg p-3 mb-3">
-    <p class="text-xs text-gray-600 mb-2">Your username</p>
-    <input type="text" id="username-input" class="w-full px-2 py-1 text-sm border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-indigo-500" maxlength="20">
-  </div>
-  
-  <button id="open-btn" class="w-full py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 transition flex items-center justify-center gap-2">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-    </svg>
-    Open Comments
-  </button>
-  
-  <p class="text-xs text-gray-400 text-center mt-3">Click the 💬 button on any webpage</p>
-  
-  <script src="popup.js"></script>
+<body>
+  <h1>Comments</h1>
+  <p>Welcome to the weblayer-comments extension.</p>
+  <button id="action-btn">Do Something</button>
 </body>
 </html>
